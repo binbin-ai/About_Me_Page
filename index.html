@@ -30,11 +30,11 @@
     <main>
         <section id="Hero">
             <h1>안녕하세요,<br>코디세이 올인원 과정의 박현빈입니다.</h1>
-            <P>열심히 배우겠습니다.</P>
-            <button id="hero-btn" type="button">프로젝트 보러 가기</button>
+            <p>열심히 배우겠습니다.</p>
+            <a id="hero-btn" href="#Projects">프로젝트 보러 가기</a>
         </section>
 
-        <section id="About">
+        <section id="About" class="reveal">
             <h2>About</h2><br>
             <div class="about-content">
                 <img id="circle_in_img" src="images/my_picture.jpg" alt="박현빈의 사진">
@@ -44,7 +44,7 @@
             </div>
         </section>
 
-        <section id="Skill">
+        <section id="Skill" class="reveal">
             <h2>Skills</h2><br>
             <ul class="skill-list">
                 <li>Digital Forensics</li>
@@ -59,30 +59,53 @@
             </ul>
         </section>
 
-        <section id="Projects">
+        <section id="Projects" class="reveal">
             <h2>Projects</h2><br>
             <div id="project-board">
                 <div id="project-list"></div>
             </div>
         </section>
 
-        <section id="Contact">
-            <h2>Contact</h2><br>
-            <p>이름</p>
-            <input class="contact-input" type="text" placeholder="이름을 입력하세요.">
-            <p>E-Mail</p>
-            <input class="contact-input" type="text" placeholder="이메일을 입력하세요.">
-            <p>메시지</p>
-            <textarea class="contact-input" placeholder="메시지를 입력하세요."></textarea><br>
-            <button id="contact-submit" type="submit">보내기</button>
+        <section id="Contact" class="reveal">
+            <h2>Contact</h2>
+            <form id="contact-form" novalidate>
+                <div class="form-group">
+                    <label for="user-name">이름</label>
+                    <input id="user-name" name="name" class="contact-input" type="text" placeholder="이름을 입력하세요."
+                        required>
+                    <p class="error-msg" id="name-error" aria-live="polite"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="user-email">E-Mail</label>
+                    <input id="user-email" name="email" class="contact-input" type="email" placeholder="이메일을 입력하세요."
+                        required>
+                    <p class="error-msg" id="email-error" aria-live="polite"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="user-message">메시지</label>
+                    <textarea id="user-message" name="message" class="contact-input" placeholder="메시지를 입력하세요."
+                        required></textarea>
+                    <p class="error-msg" id="message-error" aria-live="polite"></p>
+                </div>
+
+                <button id="contact-submit" type="submit">보내기</button>
+                <p id="form-result" role="status" aria-live="polite"></p>
+            </form>
         </section>
     </main>
 
     <footer>
         <p>© 2026 박현빈. All rights reserved.</p>
-        <p>GitHub Email</p>
+        <div class="footer-links">
+            <a href="https://github.com/binbin-ai" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="mailto:phb40478503@gmail.com">Email</a>
+        </div>
     </footer>
 
+    <button id="scroll-top-btn" type="button" aria-label="맨 위로 이동">↑</button>
+    
     <script src="js/common.js"></script>
     <script src="js/app.js"></script>
 </body>

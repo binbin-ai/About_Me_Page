@@ -18,6 +18,10 @@ body.dark {
     --btn-border-color: #e3e3e3;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background-color: var(--bg-color);
     color: var(--text-color);
@@ -25,20 +29,19 @@ body {
 }
 
 header {
-    /*스크롤시 헤더 고정에 대한 속성*/
-    position: sticky; /* 스크롤시 해당 header가 특정위치에 닿았을때 고정시키는 기능 */
-    top: 0;/* 해당 특정위치를 페이지 가장 상단 부분으로 => 즉, 스크롤시 header가 페이지 최상단에 붙으면 고정(header는 원래 페이지 최상단이므로 항상 최상단 고정) */
-    z-index: 100; /* header가 타 섹션보다 위에 올라오게끔 하는 역할, 섹션이 0이라면 1만 줘도 위에 올라오지만 관례적으로 큰수를 붙힘(파워포인트나 일러스트의 "맨앞으로 보내기"같은 거임) */
-    
-    /*헤더 정렬에 대한 속성*/
-    display: flex; /* 가로 정렬(기본값, 세로 정렬은 따로 column 설정 해주어야함) */
-    justify-content: space-between; /* 정렬 방식 */
-    align-items: center; /* 가로로 정렬된 내부에서 요소들이 세로 어디에 위치할지 지정 */
+    /* 스크롤시 헤더 고정에 대한 속성 */
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    /* 헤더 정렬에 대한 속성 */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 
     padding: 10px 24px;
     padding-bottom: 15px;
-    background-color: var(--bg-color); /* 스크롤 시 아래 글자가 비치지 않게 배경색 지정 */
-
+    background-color: var(--bg-color);
     border-bottom: 1px solid var(--line-color);
 }
 
@@ -52,37 +55,43 @@ header {
     padding: 4px 10px;
     cursor: pointer;
     line-height: 1;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-header h2{
+#menu-btn:hover {
+    background-color: var(--card-bg);
+    border-color: var(--btn-color);
+}
+
+header h2 {
     margin: 0;
 }
 
 nav ul {
-    list-style: none; /* li 태그의 접두 검은 동그라미 제거 */
-    padding: 0; /* 요소 안쪽 공간 */
-    margin: 0; /* 요소 바깥쪽 공간 */
+    list-style: none;
+    padding: 0;
+    margin: 0;
 
     display: flex;
     align-items: center;
-    gap: 2.0rem; /* li 태그 간 여백 설정 */
+    gap: 2.0rem;
 }
 
 nav a {
     display: inline-block;
     color: var(--text-color);
     font-weight: bold;
-    text-decoration: none; /* <a> 태그 클릭시 생기는 밑줄 제거 */
+    text-decoration: none;
 }
 
 nav a span {
-  display: inline-block;
-  transition: transform 0.2s ease;
+    display: inline-block;
+    transition: transform 0.2s ease;
 }
 
 /* 마우스는 고정된 a에 올리고, 이동은 안쪽 span만 실행 */
-nav a:hover span { /* hover => 마우스를 올려두기만 한 상태 */
-  transform: translateY(-4px);
+nav a:hover span {
+    transform: translateY(-4px);
 }
 
 #dark-btn {
@@ -93,35 +102,69 @@ nav a:hover span { /* hover => 마우스를 올려두기만 한 상태 */
     border-radius: 9999px;
     font-size: 0.95rem;
     font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-section { /* 섹션에 패딩을 주어 섹션 별로 너무 붙지 않게끔 함 => 어색하지않음 */
-    padding: 325px 100px; /* 325는 상하, 100은 좌우     */
+#dark-btn:hover {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    transform: translateY(-2px);
 }
 
-#Hero p { /* #은 id 선택자, .은 class 선택자 */
-    color: gray;
+section {
+    padding: 325px 100px;
+    scroll-margin-top: 70px;
+}
+
+/* 스크롤 등장 애니메이션 (.reveal → JS가 .is-visible 추가) */
+.reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#Hero p {
+    color: var(--muted-color);
 }
 
 #hero-btn {
-    width: 140px;
-    height: 40px;
-    margin: 30px 0px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 160px;
+    height: 42px;
+    margin: 30px 0;
     background-color: var(--btn-color);
     color: white;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
     border: none;
     border-radius: 7px;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-#circle_in_img { /* 이미지를 원 안으로 */
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid var(--btn-border-color);
+#hero-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
 }
 
-.about-content { /* 이미지의 세로 정중앙 우측에 텍스트가 위치하게끔 */
+#circle_in_img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--btn-border-color);
+}
+
+.about-content {
     display: flex;
     align-items: center;
     gap: 32px;
@@ -133,53 +176,163 @@ section { /* 섹션에 패딩을 주어 섹션 별로 너무 붙지 않게끔 �
     margin: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px; 
+    gap: 8px;
 }
 
 .skill-list li {
-    background-color: #f1f3f5;
-    color: black;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border: 1px solid var(--line-color);
     padding: 8px 16px;
     border-radius: 9999px;
     font-size: 0.95rem;
 }
 
-#Contact p {
-    margin: 10px;
-    padding: 0;
+#contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 500px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 0.95rem;
 }
 
 .contact-input {
     width: 100%;
-    max-width: 500px;
     height: 40px;
     padding: 0 12px;
-    border: 1px solid #cccccc;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border: 1px solid var(--line-color);
     border-radius: 7px;
-    box-sizing: border-box;
     font-size: 1rem;
     font-family: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-input:focus {
+    outline: none;
+    border-color: var(--btn-color);
+}
+
+/* 유효성 검사 실패 시 JS가 붙이는 클래스 */
+.contact-input.is-invalid {
+    border-color: #e03131;
 }
 
 textarea.contact-input {
     height: 120px;
     padding: 10px 12px;
+    resize: vertical;
+}
+
+.error-msg {
+    margin: 0;
+    min-height: 1.2em;
+    font-size: 0.85rem;
+    color: #e03131;
 }
 
 #contact-submit {
-    width: 80px;
-    height: 40px;
-    margin: 30px 0px;
+    width: 100px;
+    height: 42px;
+    margin-top: 8px;
     background-color: var(--btn-color);
     color: white;
     border: none;
     border-radius: 7px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+#contact-submit:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+#form-result {
+    margin: 4px 0 0 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--btn-color);
 }
 
 footer {
     text-align: center;
-    padding: 1px 24px;
+    padding: 24px;
     border-top: 1px solid var(--line-color);
+}
+
+footer p {
+    margin: 0 0 10px 0;
+    font-size: 0.9rem;
+    color: var(--muted-color);
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.footer-links a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: var(--btn-color);
+    transform: translateY(-2px);
+}
+
+/* 스크롤 탑 버튼 (평소 숨김 → .show 클래스 붙으면 등장) */
+#scroll-top-btn {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 90;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--btn-color);
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+#scroll-top-btn.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+#scroll-top-btn:hover {
+    transform: translateY(-3px);
+    opacity: 0.9;
 }
 
 @media (max-width: 768px) {
@@ -239,5 +392,10 @@ footer {
     #circle_in_img {
         width: 160px;
         height: 160px;
+    }
+
+    #scroll-top-btn {
+        right: 16px;
+        bottom: 16px;
     }
 }
