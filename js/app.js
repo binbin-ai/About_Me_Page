@@ -1,4 +1,10 @@
 const darkBtn = document.querySelector("#dark-btn");
+const menuBtn = document.querySelector("#menu-btn");
+const navMenu = document.querySelector("#nav-menu");
+const navLinks = document.querySelectorAll("#nav-menu a");
+const GITHUB_API_URL = 'https://api.github.com/users/binbin-ai/repos?sort=updated';
+
+
 
 // 다크 모드 토글 기능(+ 로컬 스토리지 저장)
 darkBtn.addEventListener('click', () => {
@@ -12,8 +18,23 @@ if (localStorage.getItem('theme') === 'dark') {
     darkBtn.textContent = "라이트 모드";
 }
 
+// 햄버거
+menuBtn.addEventListener("click", () => {
+    const isOpen = navMenu.classList.toggle("active");
+    menuBtn.textContent = isOpen ? "✕" : "☰";
+    menuBtn.setAttribute("aria-expanded", String(isOpen));
+});
 
-const GITHUB_API_URL = 'https://api.github.com/users/binbin-ai/repos?sort=updated';
+// 모바일에서 메뉴 링크 클릭 시 드롭다운 자동 닫기
+for (const link of navLinks) {
+    link.addEventListener("click", () => {
+        navMenu.classList.remove("active");
+        menuBtn.textContent = "☰";
+        menuBtn.setAttribute("aria-expanded", "false");
+    });
+}
+
+
 
 async function fetchProjects() {
     const project = document.querySelector("#project-list");
