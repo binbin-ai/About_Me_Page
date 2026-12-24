@@ -1,0 +1,71 @@
+/* card.css 수정본 */
+#project-board {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* 카드들의 직계 부모에 Grid 적용 → 가로 배치 + 공간 부족 시 자동 줄바꿈 */
+#project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 16px;
+}
+
+/* 개별 카드: 내부 요소(제목·언어·날짜·링크)를 세로로 쌓고 다크모드 변수 연결 */
+#project-list .card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--card-bg);
+  border: 1px solid var(--line-color);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#project-list .card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+#project-list .repo-name {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  color: var(--text-color);
+  word-break: break-word;
+}
+
+#project-list .repo-lang {
+  margin: 4px 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-color);
+}
+
+#project-list .repo-up {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted-color);
+}
+
+#project-list .repo-link-wrap {
+  margin: 0;
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 0.85rem;
+}
+
+#project-list .repo-link {
+  font-weight: 600;
+  color: var(--btn-color);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+#project-list .repo-link:hover {
+  text-decoration: underline;
+}

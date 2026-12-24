@@ -1,0 +1,170 @@
+:root {
+    --bg-color: #ffffff;
+    --card-bg: #f8f9fa;
+    --text-color: #000000;
+    --muted-color: #6b7280;
+    --line-color: #e0e0e0;
+    --btn-color: rgb(27, 93, 224);
+    --btn-border-color: #000000;
+}
+
+body.dark {
+    --bg-color: #131314;
+    --card-bg: #1e1f20;
+    --text-color: #e3e3e3;
+    --muted-color: #9aa0a6;
+    --line-color: #3c4043;
+    --btn-color: #ea580c;
+    --btn-border-color: #e3e3e3;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+}
+
+header {
+    /*스크롤시 헤더 고정에 대한 속성*/
+    position: sticky; /* 스크롤시 해당 header가 특정위치에 닿았을때 고정시키는 기능 */
+    top: 0;/* 해당 특정위치를 페이지 가장 상단 부분으로 => 즉, 스크롤시 header가 페이지 최상단에 붙으면 고정(header는 원래 페이지 최상단이므로 항상 최상단 고정) */
+    z-index: 100; /* header가 타 섹션보다 위에 올라오게끔 하는 역할, 섹션이 0이라면 1만 줘도 위에 올라오지만 관례적으로 큰수를 붙힘(파워포인트나 일러스트의 "맨앞으로 보내기"같은 거임) */
+    
+    /*헤더 정렬에 대한 속성*/
+    display: flex; /* 가로 정렬(기본값, 세로 정렬은 따로 column 설정 해주어야함) */
+    justify-content: space-between; /* 정렬 방식 */
+    align-items: center; /* 가로로 정렬된 내부에서 요소들이 세로 어디에 위치할지 지정 */
+
+    padding: 10px 24px;
+    padding-bottom: 15px;
+    background-color: var(--bg-color); /* 스크롤 시 아래 글자가 비치지 않게 배경색 지정 */
+
+    border-bottom: 1px solid var(--line-color);
+}
+
+header h2{
+    margin: 0;
+}
+
+nav ul {
+    list-style: none; /* li 태그의 접두 검은 동그라미 제거 */
+    padding: 0; /* 요소 안쪽 공간 */
+    margin: 0; /* 요소 바깥쪽 공간 */
+
+    display: flex;
+    align-items: center;
+    gap: 2.0rem; /* li 태그 간 여백 설정 */
+}
+
+nav a {
+    display: inline-block;
+    color: var(--text-color);
+    font-weight: bold;
+    text-decoration: none; /* <a> 태그 클릭시 생기는 밑줄 제거 */
+}
+
+nav a span {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+/* 마우스는 고정된 a에 올리고, 이동은 안쪽 span만 실행 */
+nav a:hover span { /* hover => 마우스를 올려두기만 한 상태 */
+  transform: translateY(-4px);
+}
+
+#dark-btn {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    padding: 3px 10px;
+    border: 1px solid var(--text-color);
+    border-radius: 9999px;
+    font-size: 0.95rem;
+    font-family: inherit;
+}
+
+section { /* 섹션에 패딩을 주어 섹션 별로 너무 붙지 않게끔 함 => 어색하지않음 */
+    padding: 325px 100px; /* 325는 상하, 100은 좌우     */
+}
+
+#Hero p { /* #은 id 선택자, .은 class 선택자 */
+    color: gray;
+}
+
+#hero-btn {
+    width: 140px;
+    height: 40px;
+    margin: 30px 0px;
+    background-color: var(--btn-color);
+    color: white;
+    border: none;
+    border-radius: 7px;
+}
+
+#circle_in_img { /* 이미지를 원 안으로 */
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--btn-border-color);
+}
+
+.about-content { /* 이미지의 세로 정중앙 우측에 텍스트가 위치하게끔 */
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.skill-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px; 
+}
+
+.skill-list li {
+    background-color: #f1f3f5;
+    color: black;
+    padding: 8px 16px;
+    border-radius: 9999px;
+    font-size: 0.95rem;
+}
+
+#Contact p {
+    margin: 10px;
+    padding: 0;
+}
+
+.contact-input {
+    width: 500px;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #cccccc;
+    border-radius: 7px;
+    box-sizing: border-box;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+textarea.contact-input {
+    height: 120px;
+    padding: 10px 12px;
+}
+
+#contact-submit {
+    width: 80px;
+    height: 40px;
+    margin: 30px 0px;
+    background-color: var(--btn-color);
+    color: white;
+    border: none;
+    border-radius: 7px;
+}
+
+footer {
+    text-align: center;
+    padding: 1px 24px;
+    border-top: 1px solid var(--line-color);
+}
